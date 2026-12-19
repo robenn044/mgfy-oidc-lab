@@ -1,0 +1,20 @@
+name: oidc-probe
+on:
+  push:
+    branches: ["**"]
+    tags: ["**"]
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/probe.mjs
+        env:
+          OTHER_REPO: ar-bpvp
+          FOREIGN: mgfy-lab-org-1/srcA
